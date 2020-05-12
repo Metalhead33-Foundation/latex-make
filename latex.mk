@@ -61,6 +61,18 @@ endif
 	cmp -s "$@" "$@.new" || mv -f "$@.new" "$@"
 	rm -f "$@.new"
 
+${current_dir}/generated/versions.tex: .FORCE
+	git pull --tags
+	mkdir -p $(dir $@)
+	{ \
+	  echo '\begin{tabularx}{\textwidth}{c|r|lX}';\
+	  echo 'Code & \multicolumn{1}{c|}{Date} & Description & \\';\
+	  echo '\hline';\
+	  git for-each-ref --format='%(refname:lstrip=-1) & %(creatordate) & %(contents:subject) & \\' 'refs/tags/release';\
+	  echo '\end{tabularx}';\
+	} > "$@"
+
+
 %.pdf: %.tex.part
 	lualatex --shell-escape $(subst .part,,$<) < /dev/null
 	lualatex --shell-escape $(subst .part,,$<) < /dev/null
