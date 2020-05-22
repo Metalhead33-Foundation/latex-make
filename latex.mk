@@ -42,7 +42,7 @@ ifeq (0, $(words $(findstring $(MAKECMDGOALS), $(NODEPS))))
 endif
 
 %.pdf_tex: %.svg
-	@inkscape $< --export-dpi=960 --export-area-page --export-filename=$(subst .pdf_tex,.pdf,$@) --export-latex
+	@inkscape $< --export-dpi=300 --export-area-page --export-filename=$(subst .pdf_tex,.pdf,$@) --export-latex
 
 %.tex.part: %.tex.d
 	@echo "Analyzing $@: requires $<"
