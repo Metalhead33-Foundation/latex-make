@@ -49,7 +49,7 @@ while ( @ARGV > 0 ) {
             while(@matches > 1) {
                 my $dir = shift @matches;
                 my $file = shift @matches;
-                @matches = map { escape_space $_ } @matches;
+                my $path = escape_space "$dir$file";
                 $depsTxt = $depsTxt." \"$dir$file\"";
             }
         }
