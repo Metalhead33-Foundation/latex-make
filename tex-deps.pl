@@ -45,9 +45,13 @@ while ( @ARGV > 0 ) {
             $depsTxt = "$depsTxt $inclusion";
             
         }
-        if(my @matches = m/\import\{[^}]+\}\{([^}]+)\}/g) {
-            @matches = map { escape_space $_ } @matches;
-            $depsTxt = $depsTxt." ".join(" ",@matches);
+        if(my @matches = m/\import\{([^}]+)\}\{([^}]+)\}/g) {
+            while(@matches > 1) {
+                my $dir = shift @matches;
+                my $file = shift @matches;
+                @matches = map { escape_space $_ } @matches;
+                $depsTxt = $depsTxt." \"$dir$file\"";
+            }
         }
         if(/\includegraphics\{([^}]+)\}/) {
             my $found = 0;

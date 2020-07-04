@@ -67,7 +67,7 @@ ${current_dir}/generated/versions.tex: .FORCE
 	{ \
 	  echo '\begin{tabularx}{\textwidth}{c|r|lX}';\
 	  echo 'Code & \multicolumn{1}{c|}{Date} & Description & \\';\
-	  echo '\hline';\
+	  echo '\hline\hline';\
 	  git for-each-ref --format='%(refname:lstrip=-1) & %(creatordate) & %(contents:subject) & \\' 'refs/tags/release';\
 	  echo '\end{tabularx}';\
 	} > "$@"
