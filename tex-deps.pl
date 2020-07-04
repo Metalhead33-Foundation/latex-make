@@ -50,7 +50,7 @@ while ( @ARGV > 0 ) {
                 my $dir = shift @matches;
                 my $file = shift @matches;
                 my $path = escape_space "$dir$file";
-                $depsTxt = $depsTxt." \"$dir$file\"";
+                $depsTxt = $depsTxt." $dir$file";
             }
         }
         if(/\includegraphics\{([^}]+)\}/) {
