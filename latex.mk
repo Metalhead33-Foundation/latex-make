@@ -62,7 +62,6 @@ endif
 	rm -f "$@.new"
 
 ${current_dir}/generated/versions.tex: .FORCE
-	git pull --tags
 	mkdir -p $(dir $@)
 	{ \
 	  echo '\begin{tabularx}{\textwidth}{c|r|lX}';\
